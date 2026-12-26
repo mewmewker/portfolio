@@ -11,7 +11,8 @@ a:hover,button:hover{color:var(--accent)}
 header,nav,footer,.links,#status:not([hidden]){display:flex;align-items:center}
 header,footer{justify-content:space-between}
 header{height:clamp(64px,5vw,95px);position:relative;z-index:2;padding:0 .7%}
-.logo{font-size:clamp(24px,2.4vw,48px);font-weight:800;letter-spacing:-.1em}
+.logo{display:block;width:clamp(40px,4vw,60px)}
+.logo img{display:block;width:100%;height:auto}
 nav{position:absolute;left:50%;transform:translateX(-50%);gap:3.6vw}
 #status{margin-left:auto;font-size:.88em;gap:.65em}
 #status:before{content:'';background:var(--accent);width:.6em;height:.6em;border-radius:100%}

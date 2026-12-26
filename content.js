@@ -12,7 +12,12 @@ const profile = {
     {
       title: "Веб-разработка",
       description: "Создаю сайты и веб-приложения под задачу, от интерфейса до серверной логики и баз данных.",
-      technologies: ["JavaScript", "TypeScript", "Python", "SQL", "PostgreSQL", "Git", "Docker"]
+      technologies: ["HTML", "CSS", "JavaScript", "TypeScript", "React", "Next.js", "React Router", "React Flow", "Zustand", "Tailwind CSS", "Motion", "Framer Motion"]
+    },
+    {
+      title: "Серверная разработка и базы данных",
+      description: "Разрабатываю API и серверную логику, проектирую базы данных и добавляю обмен данными в реальном времени.",
+      technologies: ["Python", "Node.js", "NestJS", "Express", "SQL", "PostgreSQL", "SQLite", "Prisma", "Drizzle ORM", "Redis", "WebSocket"]
     },
     {
       title: "3D для веба",
@@ -27,7 +32,7 @@ const profile = {
     {
       title: "Десктопные и мобильные приложения",
       description: "Разрабатываю приложения для компьютеров и смартфонов.",
-      technologies: ["Rust", "JavaScript", "TypeScript"]
+      technologies: ["Rust", "Tauri", "React", "JavaScript", "TypeScript"]
     },
     {
       title: "Внедрение ИИ и автоматизация",
@@ -38,6 +43,16 @@ const profile = {
       title: "Telegram-боты",
       description: "Разрабатываю ботов для приёма заявок, ответов на вопросы и уведомлений. Подключаю их к CRM и другим сервисам.",
       technologies: ["Python", "Telegram Bot API", "Вебхуки"]
+    },
+    {
+      title: "Авторизация и единый вход",
+      description: "Подключаю вход в приложения и единый аккаунт для нескольких продуктов.",
+      technologies: ["ZITADEL", "OpenID Connect", "NextAuth.js", "FxM ID"]
+    },
+    {
+      title: "Сборка и развёртывание",
+      description: "Настраиваю сборку, работу с монорепозиториями и публикацию проектов.",
+      technologies: ["Git", "pnpm", "Turborepo", "Vite", "esbuild", "Docker", "Docker Compose", "GitHub Pages"]
     }
   ],
   projects: [

@@ -75,5 +75,9 @@ for(const work of projects.filter(p=>p.title && p.page)){
   card.href=work.page;
   const label=make(card,'span',work.title,'card-title');
   make(label,'span','↗','card-arrow').setAttribute('aria-hidden','true');
-  if(work.category)make(card,'small',work.category);
+  if(work.category || work.inDevelopment){
+    const meta=make(card,'div','','card-meta');
+    if(work.category)make(meta,'small',work.category);
+    if(work.inDevelopment)make(meta,'span','В разработке','project-status');
+  }
 }

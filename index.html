@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100e0d">
+<title>Портфолио</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="content.js"></script>
+<script defer src="main.js"></script>
+<script defer src="knot.js"></script>
+</head>
+<body id="top">
+<header>
+<a class="logo" href="#top" aria-label="В начало">&lt;/&gt;</a>
+<nav aria-label="Основная навигация"><a href="#skills" hidden>Навыки</a><a href="#projects">Проекты</a><a href="#process">Как работаю</a><a href="#contact">Контакты</a></nav>
+<span id="status" hidden></span>
+<button id="motion" type="button" aria-label="Приостановить анимацию"></button>
+</header>
+<main>
+<section class="hero">
+<div class="intro">
+<h1>Портфолио</h1>
+<p id="role">Разработчик</p>
+<a class="cta" href="#contact">Обсудить проект <span>↗</span></a>
+</div>
+<div class="art">
+<canvas tabindex="0" aria-label="Вращать узел перетаскиванием или стрелками клавиатуры"></canvas>
+<svg viewBox="0 0 760 600" aria-hidden="true">
+<path d="M2 32h22m-11-11v22M725 176h22m-11-11v22M286 550h22m-11-11v22M70 99h56l39 31M730 102h-93l-38 38M95 538h73l47-47"/>
+<text x="32" y="71">TORUS KNOT (2,3)</text><text x="32" y="85" id="fibers"></text>
+<text x="686" y="74">OPTICAL FIBER</text><text x="686" y="88">EMISSION: TAUPE</text>
+<text x="95" y="516" id="angle"></text>
+</svg>
+<button class="turn" type="button" aria-label="Повернуть узел">⟳　Вращать</button>
+</div>
+</section>
+<section id="skills" aria-labelledby="skills-title" hidden>
+<h2 id="skills-title">Навыки</h2>
+<ul class="skills-grid"></ul>
+</section>
+<section id="projects">
+<h2>Избранные проекты</h2>
+<div class="grid"></div>
+</section>
+<section id="process" aria-labelledby="process-title">
+<h2 id="process-title">Как я работаю</h2>
+<ol class="process-list">
+<li><span aria-hidden="true">01</span><div><h3>Обсуждаем задачу</h3><p>Уточняю, для кого проект, что он должен делать и какие материалы уже есть.</p></div></li>
+<li><span aria-hidden="true">02</span><div><h3>Фиксируем объём</h3><p>Согласуем функции, сроки и стоимость. Определяем, что нужно в первой версии.</p></div></li>
+<li><span aria-hidden="true">03</span><div><h3>Собираю и показываю</h3><p>Показываю рабочие версии по ходу разработки, собираю обратную связь и проверяю основные сценарии.</p></div></li>
+<li><span aria-hidden="true">04</span><div><h3>Запускаю и передаю</h3><p>Проверяю проект перед запуском. Передаю исходники и объясняю, как пользоваться проектом и обновлять его.</p></div></li>
+</ol>
+</section>
+</main>
+<footer id="contact">
+<div><h2>Есть идея?</h2><p id="legal-name" hidden></p></div>
+<div class="links"></div>
+</footer>
+</body></html>
+
+

@@ -4,7 +4,6 @@ const names = [firstName,lastName].filter(Boolean);
 const title = $('h1');
 if(names.length){
   title.innerText = names.join('\n');
-  $('.logo').textContent = names.map(n=>n[0]).join('');
   document.title = names.join(' ') + ' — Портфолио';
 }
 $('#role').textContent = role || 'Разработчик';

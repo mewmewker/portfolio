@@ -40,13 +40,21 @@ function renderer(){
   attribute vec3 position,normal;
   attribute vec2 fiber;
   uniform vec2 angle,scale;
-  uniform float shift,time;
+  uniform float shift,time,burst;
+  uniform vec2 pointer;
   uniform vec3 accent;
   varying vec3 color;
   void main(){
     vec2 c=cos(angle), s=sin(angle);
     mat3 rot=mat3(c.x,0.,-s.x,0.,1.,0.,s.x,0.,c.x)*mat3(1.,0.,0.,0.,c.y,s.y,0.,-s.y,c.y);
     vec3 p=rot*position,n=rot*normal;
+    vec2 delta=p.xy-pointer;
+    float glow=exp(-dot(delta,delta)*1.8);
+    p.xy+=delta*glow*.52;
+    float phase=fiber.x*254.3+position.z*2.;
+    vec2 velocity=vec2(cos(phase),sin(phase))*(.4+fiber.x*2.);
+    p.xy+=velocity*burst;
+    p.y-=burst*burst*.7;
     gl_Position=vec4(p.xy*scale+vec2(shift,0.),-p.z*.2,1.);
     gl_PointSize=1.5+fiber.x*1.6;
     float light=max(0.,dot(n,vec3(-.48,.67,.56)));
@@ -55,6 +63,7 @@ function renderer(){
     float v=(.19+.45*light+.65*shine+.22*pulse+.65*pow(fiber.x,9.))*(.36+fiber.x*.75);
     color=mix(vec3(1.,.94,.88)*v,accent*(.85+fiber.x*.58+pulse*.36),fiber.y);
     color*=clamp(.84+.13*p.z,.33,1.15);
+    color+=vec3(1.,.84,.67)*glow*(.5+.32*sin(time*6.-length(delta)*10.));
   }`);
   shader(gl.FRAGMENT_SHADER,'precision mediump float; varying vec3 color; void main(){gl_FragColor=vec4(color,1.);}');
   gl.linkProgram(program);gl.useProgram(program);
@@ -65,16 +74,19 @@ function renderer(){
   });
   const uniform=name=>gl.getUniformLocation(program,name);
   const angle=uniform('angle'),scale=uniform('scale'),shift=uniform('shift'),time=uniform('time');
+  const pointer=uniform('pointer'),burst=uniform('burst');
   gl.clearColor(16/255,14/255,13/255,1);
   gl.uniform3fv(uniform('accent'),accentRGB);
   gl.enable(gl.DEPTH_TEST);
   return (x,y,t,w,h,cx,k)=>{
+    gl.uniform2f(pointer,(mouseX*w-cx)/k,(.5-mouseY)*h/k);
+    gl.uniform1f(burst,spread);
     gl.viewport(0,0,w,h);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.uniform2f(angle,x,y);gl.uniform2f(scale,2*k/w,2*k/h);gl.uniform1f(shift,2*cx/w-1);gl.uniform1f(time,t);
     for(let i=0;i<count;i++){
       const index=i*(steps+1);
-      gl.drawArrays(gl.LINE_STRIP,index,steps+1);
-      gl.drawArrays(gl.POINTS,index,1);
+      if(spread<.01) gl.drawArrays(gl.LINE_STRIP,index,steps+1);
+      gl.drawArrays(gl.POINTS,index,spread<.01?1:steps+1);
     }
   };
 }
@@ -99,6 +111,10 @@ function software(){
 }
 const draw=gl?renderer():software();
 let x=.28,y=-.32,tx=x,ty=y,t=0,last=0,drag=null,visible=true,frame=0;
+let mouseX=-10,mouseY=-10,explodedAt=-10,spread=0;
+function scatter(){
+  if(!paused && gl){explodedAt=t;wake()}
+}
 let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function wake(){if(visible&&!frame)frame=requestAnimationFrame(render)}
 function render(now){
@@ -108,6 +124,8 @@ function render(now){
   if(!paused && !drag && now-last<(gl?32:48)){wake();return}
   last=now;
   if(!paused&&!drag)t+=dt;
+  const elapsed=Math.min(1,(t-explodedAt)/1.65);
+  spread=Math.sin(elapsed*PI)**2;
   x+=(tx-x)*.19;y+=(ty-y)*.19;
   const w=canvas.width,h=canvas.height,small=innerWidth<=740;
   draw(x+.12*sin(t*.55),y+.08*sin(t*.8),t,w,h,w*(small ? .5 : .578),Math.min(w*(small ? .128 : .113),h*.132));
@@ -131,13 +149,23 @@ canvas.onpointerdown=e=>{
   canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,tx,ty];
 };
 canvas.onpointermove=e=>{
+  if(!paused && e.pointerType==='mouse'){
+    const rect=canvas.getBoundingClientRect();
+    mouseX=(e.clientX-rect.left)/rect.width;
+    mouseY=(e.clientY-rect.top)/rect.height;
+  }
   if(!drag)return;
   tx=drag[2]+(e.clientX-drag[0])*.012;
   ty=drag[3]+(e.clientY-drag[1])*.012;
   wake();
 };
+canvas.onpointerleave=()=>{mouseX=mouseY=-10};
+canvas.onpointerup=e=>{
+  if(drag && hypot(e.clientX-drag[0],e.clientY-drag[1])<6) scatter();
+};
 canvas.onlostpointercapture=()=>{drag=null;wake()};
 canvas.onkeydown=e=>{
+  if(e.key==='Enter') scatter();
   if(!e.key.startsWith('Arrow'))return;
   e.preventDefault();
   tx+=.25*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));

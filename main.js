@@ -72,6 +72,12 @@ for(const skill of skills){
 for(const work of projects.filter(p=>p.title && p.page)){
   const card=make($('.grid'),'a','','card');
   card.href=work.page;
+  if(work.preview){
+    const cover=make(card,'img','','cover');
+    cover.alt='';
+    cover.src=work.preview;
+    cover.style.viewTransitionName='cover-'+work.page.split('/').pop().split('.')[0];
+  }
   const label=make(card,'span',work.title,'card-title');
   make(label,'span','↗','card-arrow').setAttribute('aria-hidden','true');
   if(work.category || work.inDevelopment){

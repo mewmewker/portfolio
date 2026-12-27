@@ -60,30 +60,35 @@ const profile = {
     {
       title: "Кофейня «Логика»",
       category: "Сайт кофейни",
+      preview: "assets/logica/hero.webp",
       page: "projects/logica.html"
     },
     {
       title: "FxM Engine",
       category: "Визуальное проектирование и генерация кода",
       inDevelopment: true,
+      preview: "assets/engine/home.webp",
       page: "projects/engine.html"
     },
     {
       title: "DYNORA",
       category: "Команды ИИ-агентов и локальный рантайм",
       inDevelopment: true,
+      preview: "assets/dynora/home.webp",
       page: "projects/dynora.html"
     },
     {
       title: "FxM ID",
       category: "Единый аккаунт и вход в продукты",
       inDevelopment: true,
+      preview: "assets/fxm-id/registration.webp",
       page: "projects/fxm-id.html"
     },
     {
       title: "FxM Intelligence",
       category: "Сайт линейки ИИ-продуктов",
       inDevelopment: true,
+      preview: "assets/fxm-site/home.webp",
       page: "projects/fxm-site.html"
     }
   ]
